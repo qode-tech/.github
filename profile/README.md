@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="./banner.png" alt="qode: creamos software que impulsa ideas, equipos y negocios. A la derecha, null, su mascota, hecha de partículas" width="100%" />
+  <img src="./banner.svg" alt="qode: creamos software que impulsa ideas, equipos y negocios. A la derecha, null, su mascota, hecha de partículas" width="100%" />
 </p>
 
 <h3 align="center">Hola, somos qode</h3>

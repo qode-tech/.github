@@ -1,0 +1,192 @@
+// Draws the animated images of the README into profile/. GitHub shows them as plain images, so
+// everything lives inside each SVG: text as outlines (no web fonts) and motion as CSS.
+// Usage: cd scripts && npm install && npm run build
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import opentype from "opentype.js";
+
+const here = (path) => new URL(path, import.meta.url);
+const font = (style) => {
+    const file = readFileSync(here(`node_modules/@expo-google-fonts/archivo/${style}/Archivo_${style}.ttf`));
+    return opentype.parse(file.buffer.slice(file.byteOffset, file.byteOffset + file.byteLength));
+};
+const REGULAR = font("400Regular");
+const BOLD = font("700Bold");
+
+const CREAM = "#ece7dc";
+const GRAY = "#a09e99";
+const INK = "#1d1d1c";
+
+const n = (value) => +value.toFixed(1);
+const outline = (face, text, x, y, size) => face.getPath(text, x, y, size).toPathData(1);
+const widthOf = (face, text, size) => face.getAdvanceWidth(text, size);
+const save = (name, svg) => writeFileSync(here(`../profile/${name}.svg`), svg.replace(/\n\s*/g, "\n").trim() + "\n");
+
+// The same particles on every build, so that a rebuild changes nothing by itself.
+function random(seed) {
+    return () => {
+        seed = (seed + 0x6d2b79f5) | 0;
+        let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+        t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+}
+const STILL = "@media (prefers-reduced-motion:reduce){*{animation:none!important}}";
+
+// null, the pet of qode: the sprite of qode.cli (src/shared/pet.ts). # is body or eyes.
+const SPRITE = [
+    "......####............####..",
+    "......####............####..",
+    "......######..........####..",
+    "......######..........####..",
+    "....########################",
+    "....########################",
+    "....#######..............###",
+    "....#######..............###",
+    "....######................##",
+    "....######................##",
+    "....######..##........##..##",
+    "....######...##.......##..##",
+    "....######....##......##..##",
+    "....######...##.......##..##",
+    "....######..##............##",
+    "##..######................##",
+    "##..######................##",
+    "###########..............###",
+    "###########..............###",
+    "..##########################",
+    "..##########################",
+    "....######################..",
+    "....######################..",
+    "..........####......####....",
+    "..........####......####....",
+];
+const COLUMNS = 28;
+const ROWS = 25;
+const isEye = (x, y) => y >= 10 && y <= 14 && x >= 12 && x <= 23;
+
+// Dots of one size as a single path: thousands of circles would be too heavy to move.
+const dots = (points, r) =>
+    `<path stroke-width="${n(r * 2)}" d="${points.map(([x, y]) => `M${n(x)} ${n(y)}h.1`).join("")}"/>`;
+
+// Deals the points among groups that float on their own. Each group goes around its place without
+// leaving it, so the shape holds. `reach` is how far, and `sizes` the radius of the smallest and
+// the biggest dots.
+function floating(points, { count, reach, sizes, light, next }) {
+    const groups = Array.from({ length: count }, () => []);
+    points.forEach((point) => groups[Math.floor(next() * count)].push(point));
+    return groups
+        .map((group, i) => {
+            if (!group.length) return "";
+            const angle = next() * Math.PI * 2;
+            const far = reach * (0.45 + next() * 0.55);
+            const [x, y] = [Math.cos(angle) * far, Math.sin(angle) * far];
+            // Like stars: most of them tiny and a few a lot bigger.
+            const r = sizes[0] + (sizes[1] - sizes[0]) * (i / Math.max(1, count - 1)) ** 1.6;
+            const time = 5 + next() * 5;
+            const style =
+                `--x:${n(x)}px;--y:${n(y)}px;opacity:${(light[0] + next() * (light[1] - light[0])).toFixed(2)};` +
+                `animation-duration:${n(time)}s;animation-delay:-${n(next() * time)}s`;
+            return `<g class="o" style="${style}">${dots(group, r)}</g>`;
+        })
+        .join("\n");
+}
+
+// null made of particles, with its top left corner at `left` and `top`.
+function pet({ left, top, cell, perCell, next }) {
+    const body = [];
+    // By row: to blink, each one goes to the middle row, so that a shut eye is still of particles.
+    const eyes = new Map();
+    const echo = [];
+    SPRITE.forEach((row, y) => {
+        [...row].forEach((pixel, x) => {
+            if (pixel !== "#") return;
+            const spot = () => [left + (x + next()) * cell, top + (y + next()) * cell];
+            if (isEye(x, y) && !eyes.has(y)) eyes.set(y, []);
+            const list = isEye(x, y) ? eyes.get(y) : body;
+            // The eyes are small, so they need more particles to be read.
+            const amount = isEye(x, y) ? perCell * 1.3 : perCell;
+            for (let i = 0; i < amount; i++) list.push(spot());
+            const [ex, ey] = spot();
+            echo.push([ex + cell * (0.5 + next() * 1.1), ey + cell * (0.2 + next() * 0.4)]);
+        });
+    });
+    const sizes = [cell * 0.05, cell * 0.2];
+    const reach = cell * 0.42;
+    return `
+  ${floating(echo, { count: 6, reach: reach * 1.6, sizes: [cell * 0.07, cell * 0.14], light: [0.16, 0.3], next })}
+  ${floating(body, { count: 40, reach, sizes, light: [0.68, 1], next })}
+  ${[...eyes].map(([y, points]) => `<g class="e" style="--d:${n((12 - y) * cell)}px">${floating(points, { count: 6, reach: cell * 0.2, sizes, light: [0.75, 1], next })}</g>`).join("\n")}`;
+}
+
+// `o` goes around its place. `e` blinks: once, and later twice in a row.
+const PET_STYLE = `
+    path{stroke-linecap:round}
+    .o{animation:o 8s linear infinite}
+    .e{animation:e 7s infinite}
+    @keyframes o{0%,100%{transform:translate(var(--x),var(--y))}25%{transform:translate(calc(var(--y)*-.6),calc(var(--x)*.6))}50%{transform:translate(calc(var(--x)*-1),calc(var(--y)*-1))}75%{transform:translate(calc(var(--y)*.6),calc(var(--x)*-.6))}}
+    @keyframes e{0%,38%,43%,84%,88%,92%,96%,100%{transform:none}40%,41%,86%,94%{transform:translateY(var(--d))}}`;
+
+// The name, one # per square.
+const NAME = [
+    "...............................###............",
+    "...............................###............",
+    "...............................###............",
+    ".#########...########....#########...########.",
+    "##########..##########..##########..##########",
+    "###....###..###....###..###....###..###....###",
+    "###....###..###....###..###....###..##########",
+    "###....###..###....###..###....###..##########",
+    "###....###..###....###..###....###..###.......",
+    "##########..##########..##########..##########",
+    ".#########...########....#########...#########",
+    ".......###....................................",
+    ".......###....................................",
+    ".......###....................................",
+];
+
+function banner() {
+    const W = 1760;
+    const H = 580;
+    const next = random(12);
+    const name = NAME.flatMap((row, y) =>
+        [...row.matchAll(/#+/g)].map((run) => `M${130 + run.index * 20} ${96 + y * 20}h${run[0].length * 20}v20h-${run[0].length * 20}z`),
+    ).join("");
+
+    // Loose dust around null. It does not reach the first letters of the name.
+    const dust = Array.from({ length: 170 }, () => [860 + next() * 920, next() * H]);
+
+    // What null leaves behind: it comes out of its side, moves away and fades.
+    const trail = Array.from({ length: 14 }, (_, i) => {
+        const points = Array.from({ length: 46 }, () => [1555 + next() ** 1.5 * 190, 300 + (next() + next() - 1) * 140]);
+        const style = `opacity:${(0.35 + next() * 0.35).toFixed(2)};animation-delay:-${n((i * 9) / 14)}s`;
+        return `<g class="t" style="${style}">${dots(points, 0.8 + (i % 5) * 0.28)}</g>`;
+    });
+
+    const phrase = "Creamos software que impulsa ideas, equipos y negocios.";
+    const size = (36 * 918) / widthOf(REGULAR, phrase, 36);
+
+    save("banner", `
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" role="img" aria-labelledby="t">
+  <title id="t">qode: ${phrase}</title>
+  <style>${PET_STYLE}
+    .t{animation:t 9s linear infinite}
+    .n{animation:n 1.1s cubic-bezier(.16,1,.3,1) backwards}
+    .s{animation-delay:.18s}
+    @keyframes t{0%{opacity:0;transform:translate(-24px)}25%,65%{opacity:.6}100%{opacity:0;transform:translate(60px)}}
+    @keyframes n{from{opacity:0;transform:translateY(18px)}}
+    ${STILL}
+  </style>
+  <defs><radialGradient id="g" gradientUnits="userSpaceOnUse" cx="1370" cy="280" r="800"><stop stop-color="#2a2a29"/><stop offset="1" stop-color="#050505"/></radialGradient></defs>
+  <rect width="${W}" height="${H}" fill="url(#g)"/>
+  <g stroke="#f6f3ec" fill="none">
+  ${floating(dust, { count: 12, reach: 26, sizes: [0.8, 2], light: [0.2, 0.5], next })}
+  ${trail.join("\n")}
+  ${pet({ left: 1083, top: 77, cell: 17.3, perCell: 11, next })}
+  </g>
+  <path class="n" fill="${CREAM}" shape-rendering="crispEdges" d="${name}"/>
+  <path class="n s" fill="#b5b3ad" d="${outline(REGULAR, phrase, 130, 464, size)}"/>
+</svg>`);
+}
+
+mkdirSync(here("../profile/assets/"), { recursive: true });
+banner();
