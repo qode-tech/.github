@@ -51,6 +51,7 @@
 - S3. "debajo que aparezca este pet con fondo transparente con una tipo viñeta saludando diciendo algo como: Hola soy Null y Bienvenido a qode y al lado tipo la intro"
 - S4. "el mismo pet animado con otra viñeta pero al otro lado osea si el primero esta a la izquierda el otro a la derecha, que diga que hacemos? como prgeunta y al lado que aparezcan el contenido que hacemos"
 - S5. "lo mismo para contenido y en la de tienes una idea tambien": la sección es Proyectos (su respuesta), no una nueva de Contenido
+- S6. "publicalo"
 
 ## Tareas
 
@@ -64,6 +65,7 @@
   - Evidencia: Capturas de tech_stack.svg a 0,3 s (entrada escalonada), 2 s (completo) y 4,1 s (onda); los 20 trazos son idénticos a los de antes
 - [x] T5 — Comprobación final en escritorio y celular
   - Evidencia: README por la API de Markdown de GitHub en Chromium a 880 y 375 px, claro y oscuro; SVG válidos, imágenes existentes, enlaces con 200, reconstruir no cambia nada; 30 fps igual que una página vacía; con --force-prefers-reduced-motion queda quieto; 181 KB comprimido en total
+- [~] T6 — Publicar en GitHub y comprobarlo
 
 ## Riesgo
 
