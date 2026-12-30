@@ -188,20 +188,19 @@ function banner() {
 </svg>`);
 }
 
-// null as qode.cli draws it: solid, standing on a line, with a balloon at its side as in the
+// null as qode.cli draws it: solid, with a balloon at its side as in the
 // terminal. It has no background, so it needs one color for each theme of GitHub. `side` is where
 // null is, and `order` keeps the four of them from blinking at once.
 function balloonPet(name, side, lines, order) {
     const W = 410;
-    const H = 182;
+    const H = 178;
     const CELL = 6;
-    const GROUND = 178;
     const SIZE = 26;
     const LEADING = 31;
     const GAP = 28;
     const isLeft = side === "left";
     const left = isLeft ? 0 : W - COLUMNS * CELL;
-    const top = GROUND - ROWS * CELL;
+    const top = H - ROWS * CELL;
 
     let body = "";
     let eyes = "";
@@ -263,7 +262,6 @@ function balloonPet(name, side, lines, order) {
   </style>
   <g fill="${color}">
     <g class="j" shape-rendering="crispEdges"><path d="${body}"/><path class="e" d="${eyes}"/><path class="z" d="${shut}"/></g>
-    <path shape-rendering="crispEdges" d="M0 ${GROUND}h${W}v3H0z"/>
     <path d="${box}"/>
     <path class="a" d="${arrow}"/>
     ${text}
