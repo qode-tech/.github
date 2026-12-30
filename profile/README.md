@@ -53,11 +53,11 @@
 
 <p><b>qode.cli</b><br />El agente de código que explica el código que escribe.</p>
 
-<p><a href="https://github.com/cesarmiguelvillegasflores/qode.cli">qode.cli</a></p>
+<p><a href="https://github.com/cesarmiguelvillegasflores/qode.cli"><img src="./assets/button-qode-cli.svg" alt="Ver qode.cli en GitHub" height="36" /></a></p>
 
 <p><b>MonitorQ</b><br />Control de flota para empresas de logística y transporte.</p>
 
-<p><a href="https://monitor-q.vercel.app/">MonitorQ</a></p>
+<p><a href="https://monitor-q.vercel.app/"><img src="./assets/button-monitorq.svg" alt="Visitar MonitorQ" height="36" /></a></p>
 
 <br clear="all" />
 <br />
@@ -78,11 +78,12 @@
 
 <h3>Cuéntanosla</h3>
 
-<p><a href="mailto:qode.software.tech@gmail.com">qode.software.tech@gmail.com</a></p>
+<p>qode.software.tech<wbr />@gmail.com</p>
 
 <p>
-  <a href="https://www.youtube.com/@qode-12">YouTube</a> ·
-  <a href="https://www.instagram.com/qode.tech/">Instagram</a>
+  <a href="mailto:qode.software.tech@gmail.com"><img src="./assets/button-email.svg" alt="Escríbenos" height="36" /></a>
+  <a href="https://www.youtube.com/@qode-12"><img src="./assets/button-youtube.svg" alt="YouTube" height="36" /></a>
+  <a href="https://www.instagram.com/qode.tech/"><img src="./assets/button-instagram.svg" alt="Instagram" height="36" /></a>
 </p>
 
 <br clear="all" />

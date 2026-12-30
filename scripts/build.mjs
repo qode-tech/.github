@@ -10,10 +10,10 @@ const font = (style) => {
     return opentype.parse(file.buffer.slice(file.byteOffset, file.byteOffset + file.byteLength));
 };
 const REGULAR = font("400Regular");
+const MEDIUM = font("500Medium");
 const BOLD = font("700Bold");
 
 const CREAM = "#ece7dc";
-const GRAY = "#a09e99";
 const INK = "#1d1d1c";
 
 const n = (value) => +value.toFixed(1);
@@ -236,6 +236,44 @@ function balloonPet(name, lines, order) {
     }
 }
 
+const simpleIcon = (name) => {
+    const svg = readFileSync(here(`node_modules/simple-icons/icons/${name}.svg`), "utf8");
+    return `<path fill="${CREAM}" d="${svg.match(/ d="([^"]+)"/)[1]}"/>`;
+};
+const drawn = (d) => `<path fill="none" stroke="${CREAM}" stroke-width="2" d="${d}"/>`;
+const MAIL = drawn("M2 4h20v16H2zM2 5l10 8L22 5");
+const ARROW = drawn("M6 18L18 6M8 6h10v10");
+const PROMPT = drawn("M4 5l7 7l-7 7M12 19h9");
+
+// `order` is its place in its row: the light goes through the row and then rests.
+function button(name, label, icon, order) {
+    const H = 40;
+    const text = 42;
+    const W = Math.ceil(text + widthOf(MEDIUM, label, 16) + 16);
+    // The same stepped corners as the balloons of null.
+    const box = (i) =>
+        `M${4 + i} ${i}H${W - 4 - i}V${2 + i}H${W - 2 - i}V${4 + i}H${W - i}V${H - 4 - i}H${W - 2 - i}V${H - 2 - i}H${W - 4 - i}V${H - i}` +
+        `H${4 + i}V${H - 2 - i}H${2 + i}V${H - 4 - i}H${i}V${4 + i}H${2 + i}V${2 + i}H${4 + i}z`;
+    save(`assets/button-${name}`, `
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-labelledby="t">
+  <title id="t">${label}</title>
+  <style>
+    .l{animation:l 7s ${n(1.5 + order * 0.22)}s ease-in-out infinite backwards}
+    @keyframes l{0%{transform:translateX(-70px)}18%,100%{transform:translateX(${W + 10}px)}}
+    ${STILL}
+  </style>
+  <defs>
+    <linearGradient id="g"><stop stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".22"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+    <clipPath id="c"><path d="${box(0)}"/></clipPath>
+  </defs>
+  <path fill="#4a4a47" d="${box(0)}"/>
+  <path fill="${INK}" d="${box(1)}"/>
+  <g clip-path="url(#c)"><path class="l" transform="translate(-70)" fill="url(#g)" d="M16 0h44L44 40H0z"/></g>
+  <g transform="translate(15 11.5) scale(.7083)">${icon}</g>
+  <path fill="${CREAM}" d="${outline(MEDIUM, label, text, 25.6, 16)}"/>
+</svg>`);
+}
+
 mkdirSync(here("../profile/assets/"), { recursive: true });
 banner();
 [
@@ -244,3 +282,8 @@ banner();
     ["null-projects", ["Estos son", "nuestros proyectos"]],
     ["null-idea", ["¿Tienes una idea?"]],
 ].forEach(([name, lines], order) => balloonPet(name, lines, order));
+button("qode-cli", "qode.cli", PROMPT, 0);
+button("monitorq", "MonitorQ", ARROW, 1);
+button("email", "Escríbenos", MAIL, 0);
+button("youtube", "YouTube", simpleIcon("youtube"), 1);
+button("instagram", "Instagram", simpleIcon("instagram"), 2);
