@@ -2,39 +2,64 @@
   <img src="./banner.svg" alt="qode: creamos software que impulsa ideas, equipos y negocios. A la derecha, null, su mascota, hecha de partículas" width="100%" />
 </p>
 
-<h3 align="center">Hola, somos qode</h3>
+<br />
 
-<p align="center">
-  Diseñamos y desarrollamos software para la comunidad, clientes y empresas.<br />
+<picture>
+  <source media="(prefers-color-scheme: light)" srcset="./assets/null-hello-light.svg" />
+  <img src="./assets/null-hello-dark.svg" alt="null, la mascota de qode, dice: Hola, soy Null. ¡Bienvenido a qode!" width="42%" align="left" />
+</picture>
+
+<br />
+<br />
+
+<h3>Hola, somos qode</h3>
+
+<p>
+  Diseñamos y desarrollamos software para la comunidad, clientes y empresas.
+</p>
+
+<p>
   Trabajamos con inteligencia artificial, automatizaciones e integraciones
   que resuelven problemas concretos.
 </p>
 
+<br clear="all" />
 <br />
 
-<h3 align="center">Qué hacemos</h3>
-
-<p align="center">
-  <b>Huella</b> · Páginas web personales que llevan tu nombre.<br />
-  <b>Impulso</b> · Sitios web, aplicaciones y automatizaciones a la medida de tu empresa.<br />
-  <b>Open Source</b> · Código abierto para la comunidad.<br />
-  <b>Contenido</b> · Tecnología explicada para todos.
-</p>
+<picture>
+  <source media="(prefers-color-scheme: light)" srcset="./assets/null-services-light.svg" />
+  <img src="./assets/null-services-dark.svg" alt="null pregunta: ¿Qué hacemos?" width="42%" align="right" />
+</picture>
 
 <br />
 
-<h3 align="center">Proyectos</h3>
+<p><b>Huella</b><br />Páginas web personales que llevan tu nombre.</p>
 
-<p align="center">
-  <a href="https://github.com/cesarmiguelvillegasflores/qode.cli"><b>qode.cli</b></a><br />
-  El agente de código que explica el código que escribe.
-</p>
+<p><b>Impulso</b><br />Sitios web, aplicaciones y automatizaciones a la medida de tu empresa.</p>
 
-<p align="center">
-  <a href="https://monitor-q.vercel.app/"><b>MonitorQ</b></a><br />
-  Control de flota para empresas de logística y transporte.
-</p>
+<p><b>Open Source</b><br />Código abierto para la comunidad.</p>
 
+<p><b>Contenido</b><br />Tecnología explicada para todos.</p>
+
+<br clear="all" />
+<br />
+
+<picture>
+  <source media="(prefers-color-scheme: light)" srcset="./assets/null-projects-light.svg" />
+  <img src="./assets/null-projects-dark.svg" alt="null dice: Estos son nuestros proyectos" width="42%" align="left" />
+</picture>
+
+<br />
+
+<p><b>qode.cli</b><br />El agente de código que explica el código que escribe.</p>
+
+<p><a href="https://github.com/cesarmiguelvillegasflores/qode.cli">qode.cli</a></p>
+
+<p><b>MonitorQ</b><br />Control de flota para empresas de logística y transporte.</p>
+
+<p><a href="https://monitor-q.vercel.app/">MonitorQ</a></p>
+
+<br clear="all" />
 <br />
 
 <p align="center">
@@ -43,13 +68,21 @@
 
 <br />
 
-<h3 align="center">¿Tienes una idea? Cuéntanosla</h3>
+<picture>
+  <source media="(prefers-color-scheme: light)" srcset="./assets/null-idea-light.svg" />
+  <img src="./assets/null-idea-dark.svg" alt="null pregunta: ¿Tienes una idea?" width="42%" align="right" />
+</picture>
 
-<p align="center">
-  <a href="mailto:qode.software.tech@gmail.com">qode.software.tech@gmail.com</a>
-</p>
+<br />
+<br />
 
-<p align="center">
+<h3>Cuéntanosla</h3>
+
+<p><a href="mailto:qode.software.tech@gmail.com">qode.software.tech@gmail.com</a></p>
+
+<p>
   <a href="https://www.youtube.com/@qode-12">YouTube</a> ·
   <a href="https://www.instagram.com/qode.tech/">Instagram</a>
 </p>
+
+<br clear="all" />

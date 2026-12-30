@@ -188,5 +188,59 @@ function banner() {
 </svg>`);
 }
 
+// null with no background and a balloon over its head, for the side of a section. It needs one
+// color for each theme of GitHub. `order` keeps the four of them from blinking at once.
+function balloonPet(name, lines, order) {
+    const W = 400;
+    const CELL = 12;
+    const LEFT = 32;
+    const TOP = 132;
+    const STEP = 6;
+    // As big as it fits: on a phone the image is small.
+    const widest = Math.max(...lines.map((line) => widthOf(BOLD, line, 1)));
+    const size = Math.min(lines.length > 1 ? 35 : 42, (W - 60) / widest);
+    const height = lines.length > 1 ? 102 : 78;
+    const width = Math.ceil((widest * size + 48) / STEP / 2) * STEP * 2;
+    // Over the middle of the body, which has the tail at its left.
+    const middle = Math.min(LEFT + 16 * CELL, W - width / 2);
+    const x = middle - width / 2;
+    // Both kinds of balloon end at the same height over the head.
+    const y = 102 - height;
+    // Corners of two steps, and a tail that goes down in steps between the ears.
+    const s = STEP;
+    const frame =
+        `M${n(x + 2 * s)} ${y}h${width - 4 * s}v${s}h${s}v${s}h${s}v${height - 4 * s}h-${s}v${s}h-${s}v${s}` +
+        `H${n(middle + 4 * s)}v${s}h-${2 * s}v${s}h-${2 * s}v${s}h-${2 * s}v${s}h-${2 * s}v-${4 * s}` +
+        `H${n(x + 2 * s)}v-${s}h-${s}v-${s}h-${s}v-${height - 4 * s}h${s}v-${s}h${s}z`;
+    const text = lines
+        .map((line, i) => {
+            const baseline = y + height / 2 + size * 0.35 + (i - (lines.length - 1) / 2) * size * 1.12;
+            return outline(BOLD, line, middle - widthOf(BOLD, line, size) / 2, baseline, size);
+        })
+        .join("");
+
+    for (const [theme, color, paper] of [["dark", "#f6f3ec", INK], ["light", INK, "#f6f3ec"]]) {
+        save(`assets/${name}-${theme}`, `
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} 444" role="img" aria-labelledby="t">
+  <title id="t">null: ${lines.join(" ")}</title>
+  <style>${PET_STYLE}
+    .e{animation-delay:-${n(order * 1.7)}s}
+    .b{transform-origin:${n(middle)}px ${y + height + 4 * s}px;animation:b .5s .5s steps(5) backwards,h 4s 1s steps(4) infinite alternate}
+    @keyframes b{from{opacity:0;transform:scale(.4)}}
+    @keyframes h{0%,20%{transform:none}80%,100%{transform:translateY(4px)}}
+    ${STILL}
+  </style>
+  <g stroke="${color}" fill="none">${pet({ left: LEFT, top: TOP, cell: CELL, perCell: 11, next: random(20 + order) })}</g>
+  <g class="b"><path fill="${color}" shape-rendering="crispEdges" d="${frame}"/><path fill="${paper}" d="${text}"/></g>
+</svg>`);
+    }
+}
+
 mkdirSync(here("../profile/assets/"), { recursive: true });
 banner();
+[
+    ["null-hello", ["Hola, soy Null.", "¡Bienvenido a qode!"]],
+    ["null-services", ["¿Qué hacemos?"]],
+    ["null-projects", ["Estos son", "nuestros proyectos"]],
+    ["null-idea", ["¿Tienes una idea?"]],
+].forEach(([name, lines], order) => balloonPet(name, lines, order));
