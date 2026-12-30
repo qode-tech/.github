@@ -5,13 +5,13 @@ import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import opentype from "opentype.js";
 
 const here = (path) => new URL(path, import.meta.url);
-const font = (style) => {
-    const file = readFileSync(here(`node_modules/@expo-google-fonts/archivo/${style}/Archivo_${style}.ttf`));
+const font = (style, folder = "archivo", family = "Archivo") => {
+    const file = readFileSync(here(`node_modules/@expo-google-fonts/${folder}/${style}/${family}_${style}.ttf`));
     return opentype.parse(file.buffer.slice(file.byteOffset, file.byteOffset + file.byteLength));
 };
 const REGULAR = font("400Regular");
 const MEDIUM = font("500Medium");
-const BOLD = font("700Bold");
+const MONO = font("500Medium", "jetbrains-mono", "JetBrainsMono");
 
 const CREAM = "#ece7dc";
 const INK = "#1d1d1c";
@@ -188,50 +188,86 @@ function banner() {
 </svg>`);
 }
 
-// null with no background and a balloon over its head, for the side of a section. It needs one
-// color for each theme of GitHub. `order` keeps the four of them from blinking at once.
-function balloonPet(name, lines, order) {
-    const W = 400;
-    const CELL = 12;
-    const LEFT = 32;
-    const TOP = 132;
-    const STEP = 6;
-    // As big as it fits: on a phone the image is small.
-    const widest = Math.max(...lines.map((line) => widthOf(BOLD, line, 1)));
-    const size = Math.min(lines.length > 1 ? 35 : 42, (W - 60) / widest);
-    const height = lines.length > 1 ? 102 : 78;
-    const width = Math.ceil((widest * size + 48) / STEP / 2) * STEP * 2;
-    // Over the middle of the body, which has the tail at its left.
-    const middle = Math.min(LEFT + 16 * CELL, W - width / 2);
-    const x = middle - width / 2;
-    // Both kinds of balloon end at the same height over the head.
-    const y = 102 - height;
-    // Corners of two steps, and a tail that goes down in steps between the ears.
-    const s = STEP;
-    const frame =
-        `M${n(x + 2 * s)} ${y}h${width - 4 * s}v${s}h${s}v${s}h${s}v${height - 4 * s}h-${s}v${s}h-${s}v${s}` +
-        `H${n(middle + 4 * s)}v${s}h-${2 * s}v${s}h-${2 * s}v${s}h-${2 * s}v${s}h-${2 * s}v-${4 * s}` +
-        `H${n(x + 2 * s)}v-${s}h-${s}v-${s}h-${s}v-${height - 4 * s}h${s}v-${s}h${s}z`;
-    const text = lines
-        .map((line, i) => {
-            const baseline = y + height / 2 + size * 0.35 + (i - (lines.length - 1) / 2) * size * 1.12;
-            return outline(BOLD, line, middle - widthOf(BOLD, line, size) / 2, baseline, size);
-        })
+// null as qode.cli draws it: solid, standing on a line, with a balloon at its side as in the
+// terminal. It has no background, so it needs one color for each theme of GitHub. `side` is where
+// null is, and `order` keeps the four of them from blinking at once.
+function balloonPet(name, side, lines, order) {
+    const W = 410;
+    const H = 182;
+    const CELL = 6;
+    const GROUND = 178;
+    const SIZE = 26;
+    const LEADING = 31;
+    const GAP = 28;
+    const isLeft = side === "left";
+    const left = isLeft ? 0 : W - COLUMNS * CELL;
+    const top = GROUND - ROWS * CELL;
+
+    let body = "";
+    let eyes = "";
+    SPRITE.forEach((row, y) => {
+        for (const run of row.matchAll(/#+/g)) {
+            // A row of the face holds the body and the eyes in separate runs.
+            const long = run[0].length * CELL;
+            const path = `M${left + run.index * CELL} ${top + y * CELL}h${long}v${CELL}h-${long}z`;
+            if (isEye(run.index, y)) eyes += path;
+            else body += path;
+        }
+    });
+
+    // The eyes when it blinks: a line each.
+    const shut = [[12, 5], [21, 3]]
+        .map(([column, long]) => `M${left + column * CELL} ${top + 12 * CELL}h${long * CELL}v${CELL}h-${long * CELL}z`)
         .join("");
 
-    for (const [theme, color, paper] of [["dark", "#f6f3ec", INK], ["light", INK, "#f6f3ec"]]) {
+    const letter = widthOf(MONO, "a", SIZE);
+    const width = Math.ceil(Math.max(...lines.map((line) => line.length)) * letter) + 28;
+    const height = lines.length * LEADING + 20;
+    const x = isLeft ? COLUMNS * CELL + GAP : left - GAP - width;
+    // At the height of the eyes, where the arrow points.
+    const eyeLine = top + 12.5 * CELL;
+    const y = Math.max(10, Math.round(eyeLine - height / 2) - 6);
+    // Thick above and below and thin at the sides, like the balloon of the terminal.
+    const box = `M${x} ${y}h${width}v3h-${width}zM${x} ${y + height - 3}h${width}v3h-${width}zM${x} ${y}h1.5v${height}h-1.5zM${x + width - 1.5} ${y}h1.5v${height}h-1.5z`;
+    const arrow = isLeft
+        ? `M${x - 7} ${eyeLine - 7}v14l-12-7z`
+        : `M${x + width + 7} ${eyeLine - 7}v14l12-7z`;
+    // It is written letter by letter.
+    let written = 0;
+    const text = lines.flatMap((line, row) =>
+        [...line].map((char, i) => {
+            const delay = (0.6 + written++ * 0.045).toFixed(2);
+            if (char === " ") return "";
+            const baseline = y + 10 + row * LEADING + LEADING / 2 + SIZE * 0.36;
+            return `<path class="c" style="animation-delay:${delay}s" d="${outline(MONO, char, x + 14 + i * letter, baseline, SIZE)}"/>`;
+        }),
+    ).join("");
+
+    for (const [theme, color] of [["dark", CREAM], ["light", INK]]) {
         save(`assets/${name}-${theme}`, `
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} 444" role="img" aria-labelledby="t">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" role="img" aria-labelledby="t">
   <title id="t">null: ${lines.join(" ")}</title>
-  <style>${PET_STYLE}
-    .e{animation-delay:-${n(order * 1.7)}s}
-    .b{transform-origin:${n(middle)}px ${y + height + 4 * s}px;animation:b .5s .5s steps(5) backwards,h 4s 1s steps(4) infinite alternate}
-    @keyframes b{from{opacity:0;transform:scale(.4)}}
-    @keyframes h{0%,20%{transform:none}80%,100%{transform:translateY(4px)}}
+  <style>
+    .c{animation:c .01s backwards}
+    .e,.z{animation:e 5s -${n(order * 1.3)}s step-end infinite}
+    .z{opacity:0;animation-name:z}
+    .j{animation:j 9s ${n(3 + order * 0.8)}s step-end infinite}
+    .a{animation:a 1.6s step-end infinite}
+    @keyframes c{from{opacity:0}}
+    @keyframes e{0%,50%,93%,97%{opacity:1}47%,90%,94.5%{opacity:0}}
+    @keyframes z{0%,50%,93%,97%{opacity:0}47%,90%,94.5%{opacity:1}}
+    /* A short hop, one pixel of null at a time. */
+    @keyframes j{0%{transform:translateY(-${CELL}px)}1.2%{transform:translateY(-${2 * CELL}px)}3%{transform:translateY(-${CELL}px)}4.2%,100%{transform:none}}
+    @keyframes a{0%{transform:none}50%{transform:translateX(${isLeft ? -3 : 3}px)}}
     ${STILL}
   </style>
-  <g stroke="${color}" fill="none">${pet({ left: LEFT, top: TOP, cell: CELL, perCell: 11, next: random(20 + order) })}</g>
-  <g class="b"><path fill="${color}" shape-rendering="crispEdges" d="${frame}"/><path fill="${paper}" d="${text}"/></g>
+  <g fill="${color}">
+    <g class="j" shape-rendering="crispEdges"><path d="${body}"/><path class="e" d="${eyes}"/><path class="z" d="${shut}"/></g>
+    <path shape-rendering="crispEdges" d="M0 ${GROUND}h${W}v3H0z"/>
+    <path d="${box}"/>
+    <path class="a" d="${arrow}"/>
+    ${text}
+  </g>
 </svg>`);
     }
 }
@@ -277,11 +313,11 @@ function button(name, label, icon, order) {
 mkdirSync(here("../profile/assets/"), { recursive: true });
 banner();
 [
-    ["null-hello", ["Hola, soy Null.", "¡Bienvenido a qode!"]],
-    ["null-services", ["¿Qué hacemos?"]],
-    ["null-projects", ["Estos son", "nuestros proyectos"]],
-    ["null-idea", ["¿Tienes una idea?"]],
-].forEach(([name, lines], order) => balloonPet(name, lines, order));
+    ["null-hello", "left", ["Hola, soy", "Null.", "¡Bienvenido", "a qode!"]],
+    ["null-services", "right", ["¿Qué", "hacemos?"]],
+    ["null-projects", "left", ["Estos son", "nuestros", "proyectos"]],
+    ["null-idea", "right", ["¿Tienes", "una idea?"]],
+].forEach(([name, side, lines], order) => balloonPet(name, side, lines, order));
 button("qode-cli", "qode.cli", PROMPT, 0);
 button("monitorq", "MonitorQ", ARROW, 1);
 button("email", "Escríbenos", MAIL, 0);

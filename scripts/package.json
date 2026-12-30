@@ -2,9 +2,12 @@
   "name": "readme-images",
   "private": true,
   "type": "module",
-  "scripts": { "build": "node build.mjs" },
+  "scripts": {
+    "build": "node build.mjs"
+  },
   "dependencies": {
     "@expo-google-fonts/archivo": "^0.4.2",
+    "@expo-google-fonts/jetbrains-mono": "^0.4.1",
     "opentype.js": "^1.3.4",
     "simple-icons": "^15.0.0"
   }

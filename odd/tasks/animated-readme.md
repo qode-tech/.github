@@ -52,6 +52,7 @@
 - S4. "el mismo pet animado con otra viñeta pero al otro lado osea si el primero esta a la izquierda el otro a la derecha, que diga que hacemos? como prgeunta y al lado que aparezcan el contenido que hacemos"
 - S5. "lo mismo para contenido y en la de tienes una idea tambien": la sección es Proyectos (su respuesta), no una nueva de Contenido
 - S6. "publicalo"
+- S7. "los null con viñetas que sean algo asi:" (captura de qode.cli: null en píxel sólido sobre una línea, y al lado una viñeta de borde fino, letra monoespaciada y una flecha hacia null)
 
 ## Tareas
 
@@ -65,7 +66,10 @@
   - Evidencia: Capturas de tech_stack.svg a 0,3 s (entrada escalonada), 2 s (completo) y 4,1 s (onda); los 20 trazos son idénticos a los de antes
 - [x] T5 — Comprobación final en escritorio y celular
   - Evidencia: README por la API de Markdown de GitHub en Chromium a 880 y 375 px, claro y oscuro; SVG válidos, imágenes existentes, enlaces con 200, reconstruir no cambia nada; 30 fps igual que una página vacía; con --force-prefers-reduced-motion queda quieto; 181 KB comprimido en total
-- [~] T6 — Publicar en GitHub y comprobarlo
+- [ ] T6 — Publicar en GitHub y comprobarlo
+  - Nota: publicado y visto; falta el verificador
+- [x] T7 — Null y viñetas con el estilo de qode.cli
+  - Evidencia: README por la API de Markdown de GitHub en Chromium a 880 px (oscuro) y 375 px (claro); null-hello a 2,45 s (ojos cerrados), 3,1 s (salto), 9 s (reposo) y con movimiento reducido: texto completo y quieto
 
 ## Riesgo
 
@@ -76,3 +80,4 @@ ninguno: solo imágenes y texto del README. Falta verlo en GitHub tras el push, 
 - 2026-12-30: Trabajo iniciado.
 - 2026-12-30: Las imágenes se regeneran con: cd scripts && npm install && npm run build. tech_stack.svg se edita a mano, no lo genera el script. GitHub elimina <wbr>. La emulación de movimiento reducido de Playwright no llega a los SVG usados como imagen: usar --force-prefers-reduced-motion.
 - 2026-12-30: Cerrado sin la aprobación de un verificador, por decisión del usuario, aunque su riesgo es alto.
+- 2026-12-30: Los null con viñetas pasan de partículas a píxel sólido, como en qode.cli; las partículas quedan solo en la portada. La primera versión (775e66b) está publicada; esta aún no.

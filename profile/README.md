@@ -6,11 +6,8 @@
 
 <picture>
   <source media="(prefers-color-scheme: light)" srcset="./assets/null-hello-light.svg" />
-  <img src="./assets/null-hello-dark.svg" alt="null, la mascota de qode, dice: Hola, soy Null. ¡Bienvenido a qode!" width="42%" align="left" />
+  <img src="./assets/null-hello-dark.svg" alt="null, la mascota de qode, dice: Hola, soy Null. ¡Bienvenido a qode!" width="48%" align="left" />
 </picture>
-
-<br />
-<br />
 
 <h3>Hola, somos qode</h3>
 
@@ -28,10 +25,8 @@
 
 <picture>
   <source media="(prefers-color-scheme: light)" srcset="./assets/null-services-light.svg" />
-  <img src="./assets/null-services-dark.svg" alt="null pregunta: ¿Qué hacemos?" width="42%" align="right" />
+  <img src="./assets/null-services-dark.svg" alt="null pregunta: ¿Qué hacemos?" width="48%" align="right" />
 </picture>
-
-<br />
 
 <p><b>Huella</b><br />Páginas web personales que llevan tu nombre.</p>
 
@@ -46,18 +41,17 @@
 
 <picture>
   <source media="(prefers-color-scheme: light)" srcset="./assets/null-projects-light.svg" />
-  <img src="./assets/null-projects-dark.svg" alt="null dice: Estos son nuestros proyectos" width="42%" align="left" />
+  <img src="./assets/null-projects-dark.svg" alt="null dice: Estos son nuestros proyectos" width="48%" align="left" />
 </picture>
-
-<br />
 
 <p><b>qode.cli</b><br />El agente de código que explica el código que escribe.</p>
 
-<p><a href="https://github.com/cesarmiguelvillegasflores/qode.cli"><img src="./assets/button-qode-cli.svg" alt="Ver qode.cli en GitHub" height="36" /></a></p>
-
 <p><b>MonitorQ</b><br />Control de flota para empresas de logística y transporte.</p>
 
-<p><a href="https://monitor-q.vercel.app/"><img src="./assets/button-monitorq.svg" alt="Visitar MonitorQ" height="36" /></a></p>
+<p>
+  <a href="https://github.com/cesarmiguelvillegasflores/qode.cli"><img src="./assets/button-qode-cli.svg" alt="Ver qode.cli en GitHub" height="36" /></a>
+  <a href="https://monitor-q.vercel.app/"><img src="./assets/button-monitorq.svg" alt="Visitar MonitorQ" height="36" /></a>
+</p>
 
 <br clear="all" />
 <br />
@@ -70,20 +64,17 @@
 
 <picture>
   <source media="(prefers-color-scheme: light)" srcset="./assets/null-idea-light.svg" />
-  <img src="./assets/null-idea-dark.svg" alt="null pregunta: ¿Tienes una idea?" width="42%" align="right" />
+  <img src="./assets/null-idea-dark.svg" alt="null pregunta: ¿Tienes una idea?" width="48%" align="right" />
 </picture>
 
-<br />
-<br />
-
 <h3>Cuéntanosla</h3>
-
-<p><sub>qode.software.tech@gmail.com</sub></p>
 
 <p>
   <a href="mailto:qode.software.tech@gmail.com"><img src="./assets/button-email.svg" alt="Escríbenos" height="36" /></a>
   <a href="https://www.youtube.com/@qode-12"><img src="./assets/button-youtube.svg" alt="YouTube" height="36" /></a>
   <a href="https://www.instagram.com/qode.tech/"><img src="./assets/button-instagram.svg" alt="Instagram" height="36" /></a>
 </p>
+
+<p><sub>qode.software.tech@gmail.com</sub></p>
 
 <br clear="all" />
