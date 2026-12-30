@@ -53,6 +53,7 @@
 - S5. "lo mismo para contenido y en la de tienes una idea tambien": la sección es Proyectos (su respuesta), no una nueva de Contenido
 - S6. "publicalo"
 - S7. "los null con viñetas que sean algo asi:" (captura de qode.cli: null en píxel sólido sobre una línea, y al lado una viñeta de borde fino, letra monoespaciada y una flecha hacia null)
+- S8. "quitale la linea debajo a esos null y vuelvelo a publicar"
 
 ## Tareas
 
@@ -66,10 +67,13 @@
   - Evidencia: Capturas de tech_stack.svg a 0,3 s (entrada escalonada), 2 s (completo) y 4,1 s (onda); los 20 trazos son idénticos a los de antes
 - [x] T5 — Comprobación final en escritorio y celular
   - Evidencia: README por la API de Markdown de GitHub en Chromium a 880 y 375 px, claro y oscuro; SVG válidos, imágenes existentes, enlaces con 200, reconstruir no cambia nada; 30 fps igual que una página vacía; con --force-prefers-reduced-motion queda quieto; 181 KB comprimido en total
-- [ ] T6 — Publicar en GitHub y comprobarlo
+- [x] T6 — Publicar en GitHub y comprobarlo
   - Nota: publicado y visto; falta el verificador
+  - Evidencia: git push de 38c00d9; el verificador comprobó en https://github.com/qode-tech que los SVG coinciden con los locales y se ven bien (VERDICT: verified)
 - [x] T7 — Null y viñetas con el estilo de qode.cli
   - Evidencia: README por la API de Markdown de GitHub en Chromium a 880 px (oscuro) y 375 px (claro); null-hello a 2,45 s (ojos cerrados), 3,1 s (salto), 9 s (reposo) y con movimiento reducido: texto completo y quieto
+- [x] T8 — Quitar la línea bajo null y publicar
+  - Evidencia: git push de bb31d35; los 8 SVG de null servidos por GitHub coinciden con los locales; captura de https://github.com/qode-tech sin la línea; VERDICT: verified
 
 ## Riesgo
 
@@ -81,3 +85,4 @@ ninguno: solo imágenes y texto del README. Falta verlo en GitHub tras el push, 
 - 2026-12-30: Las imágenes se regeneran con: cd scripts && npm install && npm run build. tech_stack.svg se edita a mano, no lo genera el script. GitHub elimina <wbr>. La emulación de movimiento reducido de Playwright no llega a los SVG usados como imagen: usar --force-prefers-reduced-motion.
 - 2026-12-30: Cerrado sin la aprobación de un verificador, por decisión del usuario, aunque su riesgo es alto.
 - 2026-12-30: Los null con viñetas pasan de partículas a píxel sólido, como en qode.cli; las partículas quedan solo en la portada. La primera versión (775e66b) está publicada; esta aún no.
+- 2026-12-30: Tras un push, GitHub sirve las imágenes anteriores desde su caché durante unos 5 minutos: comparar los SVG de github.com/.../raw/main con los locales antes de dar por buena una captura.
