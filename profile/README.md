@@ -78,7 +78,7 @@
 
 <h3>Cuéntanosla</h3>
 
-<p>qode.software.tech<wbr />@gmail.com</p>
+<p><sub>qode.software.tech@gmail.com</sub></p>
 
 <p>
   <a href="mailto:qode.software.tech@gmail.com"><img src="./assets/button-email.svg" alt="Escríbenos" height="36" /></a>
