@@ -46,7 +46,7 @@
 <h3 align="center">¿Tienes una idea? Cuéntanosla</h3>
 
 <p align="center">
-  <a href="mailto:cesarmiguelvillegasf@gmail.com">cesarmiguelvillegasf@gmail.com</a>
+  <a href="mailto:qode.software.tech@gmail.com">qode.software.tech@gmail.com</a>
 </p>
 
 <p align="center">
